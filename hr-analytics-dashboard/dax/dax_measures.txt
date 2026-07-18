@@ -1,0 +1,28 @@
+/* HR Analytics Dashboard — DAX Measures
+   Import: employees.csv
+   Create these measures in the `employees` table. */
+
+Total Headcount = COUNTROWS ( employees )
+
+Attrited Employees = CALCULATE ( COUNTROWS ( employees ), employees[attrition] = "Yes" )
+
+Attrition Rate % = DIVIDE ( [Attrited Employees], [Total Headcount], 0 )
+
+Active Employees = [Total Headcount] - [Attrited Employees]
+
+Avg Salary = AVERAGE ( employees[monthly_salary] )
+
+Avg Tenure (Years) = AVERAGE ( employees[tenure_years] )
+
+Avg Job Satisfaction = AVERAGE ( employees[job_satisfaction] )
+
+Avg Work-Life Balance = AVERAGE ( employees[work_life_balance] )
+
+Overtime Headcount = CALCULATE ( COUNTROWS ( employees ), employees[overtime] = "Yes" )
+
+Overtime % of Workforce = DIVIDE ( [Overtime Headcount], [Total Headcount], 0 )
+
+Total Salary Cost = SUM ( employees[monthly_salary] )
+
+Attrition Rate (Low Satisfaction) =
+CALCULATE ( [Attrition Rate %], employees[job_satisfaction] <= 2 )
